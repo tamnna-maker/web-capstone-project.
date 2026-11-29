@@ -1,0 +1,13 @@
+import {Router} from "express";
+import {createBook,getBooks,getMyBooks,getBook,updateBook,deleteBook,semesterBooks,bookStats} from "../controllers/bookController.js";
+import {protect,adminOnly} from "../middleware/authMiddleware.js";
+const router=Router();
+router.get("/",getBooks);
+router.get("/mine",protect,getMyBooks);
+router.get("/for-my-semester",protect,semesterBooks);
+router.get("/admin/stats",protect,adminOnly,bookStats);
+router.get("/:id",getBook);
+router.post("/",protect,createBook);
+router.put("/:id",protect,updateBook);
+router.delete("/:id",protect,deleteBook);
+export default router;
